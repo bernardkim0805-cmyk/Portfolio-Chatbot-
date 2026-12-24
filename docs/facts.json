@@ -44,7 +44,7 @@
         "What are your hobbies?",
         "What do you like to do in your spare time?"
       ],
-      "answer": "Powerlifting and classical music. I'm very interested in machine learning."
+      "answer": "Mostly music. I play electric guitar and violin, plus a bit of piano and bass, and I'm really into jazz fusion and gospel."
     },
     {
       "questions": [
@@ -58,6 +58,52 @@
         "What tech do you use?"
       ],
       "answer": "I primarily use Python and PyTorch for machine learning projects, and I have experience with various web development frameworks. Oh and I use Claude Code and Codex for coding assistance ;P."
+    },
+    {
+      "questions": [
+        "Can you introduce yourself?",
+        "Who is Bernard?",
+        "What's your background?"
+      ],
+      "answer": "I'm Bernard, a first-year CS student at Waterloo from Toronto. I like building things with ML, hardware and robotics, and I almost majored in philosophy, so I still think a lot about how reasoning works."
+    },
+    {
+      "questions": [
+        "What is LinguaClip?",
+        "How does LinguaClip work?",
+        "What did you build at LARP Hacks?"
+      ],
+      "answer": "LinguaClip is a clip-on live translation badge we built on an ESP32 at LARP Hacks. The host loads in context about the meeting, like the topic and key terms, so the translations stay accurate, and the output plays in a cloned voice through ElevenLabs. I came up with the idea, worked on the backend connecting the APIs, and helped put the hardware together."
+    },
+    {
+      "questions": [
+        "What did you build at Evidence Jam?",
+        "What was your Evidence Jam project?",
+        "How does your research paper pipeline work?"
+      ],
+      "answer": "We built an AI pipeline that reads research papers, pulls out the claims, and only answers questions using claims it can trace back to a source. We placed 2nd in the AI Reasoning track. I was the only first-year on a team of grad students, and I worked on the parsing layer that turns raw paper text into structured data."
+    },
+    {
+      "questions": [
+        "Who is your favourite guitarist?",
+        "What is your favourite violin piece?"
+      ],
+      "answer": "Guthrie Govan is my favourite guitarist, and my favourite violin concerto is the Sibelius in D minor."
+    },
+    {
+      "questions": [
+        "Are you looking for a co-op?",
+        "Are you available for Summer 2027?",
+        "Can I hire you?"
+      ],
+      "answer": "Yes, I'm looking for Summer 2027, ideally in AI/ML or software engineering, in Toronto."
+    },
+    {
+      "questions": [
+        "Who is your favourite philosopher?",
+        "Are you interested in philosophy?"
+      ],
+      "answer": "Kant. I like that he separates the moral law, which everyone shares, from the will to actually follow it, which is where people differ."
     }
   ],
   "exam": [
