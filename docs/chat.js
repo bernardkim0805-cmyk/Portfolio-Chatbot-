@@ -1,4 +1,4 @@
-// The page: shows messages and listens for questions.
+// Chat UI: renders messages and handles user input.
 import { prepare, reply } from "./brain.js";
 
 const messages = document.querySelector("#messages");
@@ -8,8 +8,7 @@ const send = document.querySelector("#send");
 const status = document.querySelector("#status");
 const suggestions = document.querySelector("#suggestions");
 
-// YOUR PART 1: put one message on the page.
-// who is "visitor" or "bot". text is what the message says.
+// Appends a message bubble. `who` is "visitor" or "bot".
 function addMessage(who, text) {
   const bubble = document.createElement("div");
   bubble.className = "message " + who;
@@ -17,12 +16,15 @@ function addMessage(who, text) {
   messages.append(bubble);
 }
 
-// YOUR PART 3: one full turn of the conversation.
+// Runs one turn: shows the question, gets a reply, and shows the answer.
 async function ask(text) {
-  // your four lines go here
+  addMessage("visitor", text);
+  const answer = await reply(text);
+  addMessage("bot", answer.answer);
+  addNote(answer);
 }
 
-// Shows which of your questions the bot matched, in small print.
+// Shows the matched question and its similarity score below a reply.
 function addNote(answer) {
   if (answer.match === null) return;
   const note = document.createElement("div");
@@ -31,7 +33,7 @@ function addNote(answer) {
   messages.append(note);
 }
 
-// Runs ask, and locks the buttons until the reply is ready.
+// Disables the buttons during a turn and handles errors.
 async function takeTurn(text) {
   setBusy(true);
   try {
@@ -40,27 +42,27 @@ async function takeTurn(text) {
     console.error(error);
     status.textContent = "Something went wrong. Please ask again.";
   }
-  messages.scrollTop = messages.scrollHeight;    // scroll down to the newest message
+  messages.scrollTop = messages.scrollHeight;
   setBusy(false);
   question.focus();
 }
 
+// Enables or disables every button on the page.
 function setBusy(busy) {
   for (const button of document.querySelectorAll("button")) {
     button.disabled = busy;
   }
 }
 
-// When the visitor presses Send or Enter:
 form.addEventListener("submit", (event) => {
-  event.preventDefault();                 // stop the browser from reloading the page
-  const text = question.value.trim();     // trim removes spaces at both ends
+  event.preventDefault();
+  const text = question.value.trim();
   if (text === "" || send.disabled) return;
   question.value = "";
   takeTurn(text);
 });
 
-// Start here: greet the visitor, then load the brain.
+// Greets the visitor, loads the model, and adds the suggestion buttons.
 async function start() {
   setBusy(true);
   addMessage("bot", "Hi, I'm Bernard. Ask me about school, work or projects.");

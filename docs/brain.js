@@ -1,11 +1,12 @@
-// The bot's brain: your notebook, translated to JavaScript.
+// Question matching with sentence embeddings, running in the browser.
 import { pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
 
-let extractor;        // the loaded model
-let cutoff;           // the lowest score the bot accepts
-let known = [];       // every question you wrote, with its numbers and answer
+let extractor;
+let cutoff;
+// Every known question with its embedding and answer.
+let known = [];
 
-// Loads your facts and the model. The page calls this once, at the start.
+// Loads the facts and the model, then embeds every known question.
 export async function prepare() {
   const response = await fetch("facts.json");
   const data = await response.json();
@@ -23,13 +24,13 @@ export async function prepare() {
   return data;
 }
 
-// Turns text into 384 numbers, like model.encode in the notebook.
+// Returns a normalized 384-dimensional embedding.
 async function encode(text) {
   const output = await extractor(text, { pooling: "mean", normalize: true });
   return output.data;
 }
 
-// Your similarity function, translated. Compare it with your Python version.
+// Dot product, which equals cosine similarity for normalized vectors.
 export function similarity(a, b) {
   let total = 0;
   for (let i = 0; i < a.length; i++) {
@@ -38,7 +39,7 @@ export function similarity(a, b) {
   return total;
 }
 
-// YOUR PART 2: translate best_match from your notebook.
+// Returns the known question closest to the text, with its score.
 export async function bestMatch(text) {
   const visitor = await encode(text);
   let bestScore = -1;
@@ -55,7 +56,7 @@ export async function bestMatch(text) {
   return { item: bestItem, score: bestScore };
 }
 
-// Decides what the bot says. Later, this is the function that will call Gemini.
+// Returns the best answer, or a fallback if the score is below the cutoff.
 export async function reply(text) {
   const { item, score } = await bestMatch(text);
   if (item === null || score < cutoff) {
