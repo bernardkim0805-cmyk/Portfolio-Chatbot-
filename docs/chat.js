@@ -20,7 +20,7 @@ function addMessage(who, text) {
 async function ask(text) {
   addMessage("visitor", text);
   const answer = await reply(text);
-  addMessage("bot", answer.answer);
+  addMessage("bot", answer.text);
   addNote(answer);
 }
 
