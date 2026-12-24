@@ -15,13 +15,13 @@ export async function prepare() {
   extractor = await pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2", { dtype: "q8" });
 
   known = [];
-  for (const fact of data.facts) {
+  for (const [index, fact] of data.facts.entries()) {
     for (const question of fact.questions) {
       const numbers = await encode(question);
-      known.push({ question: question, numbers: numbers, answer: fact.answer });
+      known.push({ question: question, numbers: numbers, answer: fact.answer, fact: index });
     }
   }
-  return data;
+  return { ...data, known: known };
 }
 
 // Returns a normalized 384-dimensional embedding.
@@ -53,14 +53,14 @@ export async function bestMatch(text) {
     }
   }
 
-  return { item: bestItem, score: bestScore };
+  return { item: bestItem, score: bestScore, numbers: visitor };
 }
 
 // Returns the best answer, or a fallback if the score is below the cutoff.
 export async function reply(text) {
-  const { item, score } = await bestMatch(text);
+  const { item, score, numbers } = await bestMatch(text);
   if (item === null || score < cutoff) {
-    return { text: "I don't know that one. Try asking about school, work or projects.", match: null };
+    return { text: "I don't know that one. Try asking about school, work or projects.", match: null, item: null, numbers: numbers };
   }
-  return { text: item.answer, match: item.question, score: score };
+  return { text: item.answer, match: item.question, score: score, item: item, numbers: numbers };
 }

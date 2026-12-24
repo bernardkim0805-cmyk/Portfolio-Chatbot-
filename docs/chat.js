@@ -1,5 +1,6 @@
 // Chat UI: renders messages and handles user input.
 import { prepare, reply } from "./brain.js";
+import { createSky } from "./sky.js";
 
 const messages = document.querySelector("#messages");
 const form = document.querySelector("#form");
@@ -7,6 +8,7 @@ const question = document.querySelector("#question");
 const send = document.querySelector("#send");
 const status = document.querySelector("#status");
 const suggestions = document.querySelector("#suggestions");
+const sky = createSky(document.querySelector("#sky"));
 
 // Appends a message bubble. `who` is "visitor" or "bot".
 function addMessage(who, text) {
@@ -14,13 +16,32 @@ function addMessage(who, text) {
   bubble.className = "message " + who;
   bubble.textContent = text;
   messages.append(bubble);
+  messages.scrollTop = messages.scrollHeight;
+  return bubble;
+}
+
+// Adds a bot message one word at a time.
+async function typeMessage(text) {
+  const bubble = addMessage("bot", "");
+  for (const word of text.split(" ")) {
+    bubble.textContent += word + " ";
+    messages.scrollTop = messages.scrollHeight;
+    await pause(35);
+  }
+}
+
+function pause(milliseconds) {
+  const skip = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return new Promise((done) => setTimeout(done, skip ? 0 : milliseconds));
 }
 
 // Runs one turn: shows the question, gets a reply, and shows the answer.
 async function ask(text) {
   addMessage("visitor", text);
   const answer = await reply(text);
-  addMessage("bot", answer.text);
+  sky.fly(answer.numbers, answer.item);
+  await pause(1300);
+  await typeMessage(answer.text);
   addNote(answer);
 }
 
@@ -36,20 +57,23 @@ function addNote(answer) {
 // Disables the buttons during a turn and handles errors.
 async function takeTurn(text) {
   setBusy(true);
+  document.body.classList.add("chatting", "thinking");
+  sky.calm();
   try {
     await ask(text);
   } catch (error) {
     console.error(error);
     status.textContent = "Something went wrong. Please ask again.";
   }
+  document.body.classList.remove("thinking");
   messages.scrollTop = messages.scrollHeight;
   setBusy(false);
   question.focus();
 }
 
-// Enables or disables every button on the page.
+// Enables or disables the chat's buttons.
 function setBusy(busy) {
-  for (const button of document.querySelectorAll("button")) {
+  for (const button of document.querySelectorAll("footer button")) {
     button.disabled = busy;
   }
 }
@@ -62,20 +86,20 @@ form.addEventListener("submit", (event) => {
   takeTurn(text);
 });
 
-// Greets the visitor, loads the model, and adds the suggestion buttons.
+// Loads the model, draws the map, and adds the suggestion buttons.
 async function start() {
   setBusy(true);
-  addMessage("bot", "Hi, I'm Bernard. Ask me about school, work or projects.");
   status.textContent = "Loading the model. The first visit takes a moment…";
   try {
     const data = await prepare();
+    sky.setMap(data.known);
     for (const fact of data.facts) {
       const button = document.createElement("button");
       button.textContent = fact.questions[0];
       button.addEventListener("click", () => takeTurn(fact.questions[0]));
       suggestions.append(button);
     }
-    status.textContent = "Answers I wrote, found by a small ML model running in your browser.";
+    status.textContent = "Answers I wrote, matched by ML in your browser.";
     setBusy(false);
   } catch (error) {
     console.error(error);
@@ -83,4 +107,27 @@ async function start() {
   }
 }
 
+// The home screen: spells the name, then waits for Enter, a click or a tap.
+async function home() {
+  const font = '500 220px "Instrument Sans", system-ui, sans-serif';
+  if (!sky.works) document.body.classList.add("plain");
+  await Promise.race([document.fonts.load(font), new Promise((done) => setTimeout(done, 1500))]).catch(() => {});
+  sky.spell("Bernard Kim", font);
+}
+
+function enter() {
+  if (!document.body.classList.contains("home")) return;
+  document.body.classList.remove("home");
+  sky.enter();
+  if (matchMedia("(hover: hover)").matches) question.focus();
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || !document.body.classList.contains("home")) return;
+  event.preventDefault();
+  enter();
+});
+document.querySelector("#home").addEventListener("click", enter);
+
+home();
 start();

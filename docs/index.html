@@ -4,22 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ask Bernard</title>
+  <meta name="description" content="Ask Bernard Kim about school, work and projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header>
+<body class="home">
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <section id="home">
     <h1>Bernard Kim</h1>
-    <p id="status">Getting ready…</p>
+    <button id="enter"><span class="keys">Press Enter</span><span class="touch">Tap to enter</span></button>
+  </section>
+
+  <header>
+    <a href="./">Bernard Kim</a>
+    <a href="https://github.com/bernardkim0805-cmyk">GitHub</a>
   </header>
 
   <main id="messages" role="log" aria-label="Conversation"></main>
 
   <footer>
-    <div id="suggestions"></div>
+    <div id="welcome">
+      <h2>Ask me anything.</h2>
+    </div>
     <form id="form">
-      <input id="question" placeholder="Ask me something" aria-label="Your question" autocomplete="off" maxlength="300">
-      <button id="send">Send</button>
+      <input id="question" placeholder="School, work, projects…" aria-label="Your question" autocomplete="off" maxlength="300">
+      <button id="send" aria-label="Send">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+      </button>
     </form>
+    <div id="suggestions"></div>
+    <p id="status" role="status">Getting ready…</p>
   </footer>
 
   <script type="module" src="chat.js"></script>
