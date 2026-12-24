@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check the brain</title>
+  <style>body { font: 1rem/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 44rem; padding: 0 1rem; color-scheme: light dark; }</style>
+</head>
+<body>
+  <h1>Check the brain</h1>
+  <p id="result">Loading the model…</p>
+  <ul id="mistakes"></ul>
+  <script type="module">
+    import { prepare, bestMatch } from "./brain.js";
+    const result = document.querySelector("#result");
+    try {
+      const data = await prepare();
+      const first = await bestMatch(data.facts[0].questions[0]);
+      if (first.item === null) {
+        result.textContent = "bestMatch hasn't picked anything yet. Write its loop in brain.js, save, and refresh.";
+      } else if (first.item.answer !== data.facts[0].answer || first.score < 0.99) {
+        result.textContent = "bestMatch runs, but a question you wrote doesn't match itself. Check the if inside your loop.";
+      } else {
+        let correct = 0;
+        for (const [text, expected] of data.exam) {
+          const { item, score } = await bestMatch(text);
+          const given = score < data.cutoff ? null : data.facts.findIndex((fact) => fact.answer === item.answer);
+          if (given === expected) {
+            correct += 1;
+          } else {
+            const line = document.createElement("li");
+            line.textContent = `"${text}": expected ${expected}, got ${given}, score ${score.toFixed(2)}`;
+            document.querySelector("#mistakes").append(line);
+          }
+        }
+        result.textContent = `bestMatch works. Exam score: ${correct} out of ${data.exam.length}.`;
+      }
+    } catch (error) {
+      console.error(error);
+      result.textContent = "Error: " + error.message;
+    }
+  </script>
+</body>
+</html>

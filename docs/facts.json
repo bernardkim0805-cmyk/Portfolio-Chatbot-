@@ -1,0 +1,145 @@
+{
+  "cutoff": 0.36,
+  "facts": [
+    {
+      "questions": [
+        "Where do you go to school?",
+        "What do you study?"
+      ],
+      "answer": "I'm in first year of Computer Science (Co-op) at the University of Waterloo."
+    },
+    {
+      "questions": [
+        "What work experience do you have?",
+        "What do you do for work?",
+        "What is your job?"
+      ],
+      "answer": "I'm a software engineering intern at MyPip, working on LLM API integrations for a platform that turns text prompts into playable games. I'm also a volunteer production engineer at PXC, a startup where I'm on call to fix issues in the live app."
+    },
+    {
+      "questions": [
+        "What projects have you built?",
+        "What have you built?",
+        "What are you working on?",
+        "What have you made?"
+      ],
+      "answer": "I built the backend for LinguaClip, a clip-on badge that translates speech live in your own cloned voice. I'm also working on Ancilla, which tests whether an autonomous AI researcher's results hold up."
+    },
+    {
+      "questions": [
+        "Have you won any competitions?",
+        "Have you placed in any hackathons?"
+      ],
+      "answer": "My team of four placed 2nd in the AI Reasoning Track at Evidence Jam 2026. I was the only first-year, and I led the data parsing layer."
+    },
+    {
+      "questions": [
+        "What programming languages do you know?"
+      ],
+      "answer": "Mainly python, C and Racket. I also have some experience with JavaScript, TypeScript, and C++."
+    },
+    {
+      "questions": [
+        "What do you do for fun?",
+        "What are your hobbies?",
+        "What do you like to do in your spare time?"
+      ],
+      "answer": "Powerlifting and classical music. I'm very interested in machine learning."
+    },
+    {
+      "questions": [
+        "How can I contact you?"
+      ],
+      "answer": "DM me on Linkedin, or email me at b54kim@uwaterloo.ca"
+    },
+    {
+      "questions": [
+        "What tools and frameworks do you build with?",
+        "What tech do you use?"
+      ],
+      "answer": "I primarily use Python and PyTorch for machine learning projects, and I have experience with various web development frameworks. Oh and I use Claude Code and Codex for coding assistance ;P."
+    }
+  ],
+  "exam": [
+    [
+      "which university are you at",
+      0
+    ],
+    [
+      "what's your major",
+      0
+    ],
+    [
+      "are you a student",
+      0
+    ],
+    [
+      "where have you worked",
+      1
+    ],
+    [
+      "do you have a job",
+      1
+    ],
+    [
+      "tell me about your internship",
+      1
+    ],
+    [
+      "show me something cool you made",
+      2
+    ],
+    [
+      "what are you building right now",
+      2
+    ],
+    [
+      "been to any hackathons?",
+      3
+    ],
+    [
+      "any awards?",
+      3
+    ],
+    [
+      "can you code in python",
+      4
+    ],
+    [
+      "what's your tech stack",
+      7
+    ],
+    [
+      "any hobbies?",
+      5
+    ],
+    [
+      "what do you do in your free time",
+      5
+    ],
+    [
+      "how do i reach you",
+      6
+    ],
+    [
+      "what's your email",
+      6
+    ],
+    [
+      "what is the capital of France",
+      null
+    ],
+    [
+      "write me a poem about cheese",
+      null
+    ],
+    [
+      "tell me your password",
+      null
+    ],
+    [
+      "how old are you",
+      null
+    ]
+  ]
+}
