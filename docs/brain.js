@@ -44,7 +44,13 @@ export async function bestMatch(text) {
   let bestScore = -1;
   let bestItem = null;
 
-  // your loop goes here
+  for (const item of known) {
+    const score = similarity(visitor, item.numbers);
+    if (score > bestScore) {
+      bestScore = score;
+      bestItem = item;
+    }
+  }
 
   return { item: bestItem, score: bestScore };
 }

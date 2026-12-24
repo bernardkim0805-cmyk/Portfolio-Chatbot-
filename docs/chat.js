@@ -11,7 +11,10 @@ const suggestions = document.querySelector("#suggestions");
 // YOUR PART 1: put one message on the page.
 // who is "visitor" or "bot". text is what the message says.
 function addMessage(who, text) {
-  // your four lines go here
+  const bubble = document.createElement("div");
+  bubble.className = "message " + who;
+  bubble.textContent = text;
+  messages.append(bubble);
 }
 
 // YOUR PART 3: one full turn of the conversation.
