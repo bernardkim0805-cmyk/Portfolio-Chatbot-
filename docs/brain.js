@@ -1,8 +1,9 @@
 // Question matching with sentence embeddings, running in the browser.
 import { pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
 
-// The server's address, without a slash at the end. While it's empty, only saved answers are used.
-const SERVER = "";
+// The server's address, without a slash at the end. It's only set on localhost for now.
+// While it's empty, only saved answers are used.
+const SERVER = location.hostname === "localhost" ? "http://localhost:8787" : "";
 const SERVER_TIMEOUT = 15000;
 // At this score or higher, the saved answer is used without asking the server.
 const SURE_SCORE = 0.75;
