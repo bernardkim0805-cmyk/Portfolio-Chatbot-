@@ -8,6 +8,7 @@ const SITE_REPLIES_PER_DAY = 200;
 
 const WEBSITE = "https://bernardkim0805-cmyk.github.io";
 const LOCALHOST = /^http:\/\/localhost(:\d+)?$/;
+const LOCAL_PAGE = "http://localhost:8000/";
 
 const GEMINI = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const GEMINI_TIMEOUT = 12000;
@@ -71,6 +72,10 @@ async function writeReply(question, key) {
 
 export default {
   async fetch(request, env) {
+    // On your own computer, opening the server's address goes to the chat page.
+    const url = new URL(request.url);
+    if (url.hostname === "localhost" && url.pathname === "/") return Response.redirect(LOCAL_PAGE);
+
     const origin = request.headers.get("Origin") ?? "";
     if (origin !== WEBSITE && !LOCALHOST.test(origin)) {
       return Response.json({ error: "This website isn't allowed to use this server." }, { status: 403 });
