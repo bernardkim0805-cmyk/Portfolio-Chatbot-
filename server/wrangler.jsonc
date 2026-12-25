@@ -1,0 +1,12 @@
+// Settings for Wrangler, the tool that runs worker.js.
+{
+  "name": "portfolio-chatbot",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  // Request logs can include visitors' IP addresses, so they stay off.
+  "observability": { "enabled": false },
+  "durable_objects": {
+    "bindings": [{ "name": "COUNTER", "class_name": "Counter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }]
+}

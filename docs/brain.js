@@ -1,6 +1,12 @@
 // Question matching with sentence embeddings, running in the browser.
 import { pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
 
+// The server's address, without a slash at the end. While it's empty, only saved answers are used.
+const SERVER = "";
+const SERVER_TIMEOUT = 15000;
+// At this score or higher, the saved answer is used without asking the server.
+const SURE_SCORE = 0.75;
+
 let extractor;
 let cutoff;
 // Every known question with its embedding and answer.
@@ -56,11 +62,42 @@ export async function bestMatch(text) {
   return { item: bestItem, score: bestScore, numbers: visitor };
 }
 
-// Returns the best answer, or a fallback if the score is below the cutoff.
-export async function reply(text) {
-  const { item, score, numbers } = await bestMatch(text);
+// Returns the saved answer for a match, or a fallback if the score is below the cutoff.
+function savedReply({ item, score, numbers }) {
   if (item === null || score < cutoff) {
     return { text: "I don't know that one. Try asking about school, work or projects.", match: null, item: null, numbers: numbers };
   }
   return { text: item.answer, match: item.question, score: score, item: item, numbers: numbers };
+}
+
+// Asks the server to write a reply. Returns null if a daily limit was hit.
+async function askServer(text) {
+  const response = await fetch(SERVER + "/ask", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question: text }),
+    signal: AbortSignal.timeout(SERVER_TIMEOUT),
+  });
+  if (response.status === 429) return null;
+  if (!response.ok) throw new Error("The server answered with status " + response.status);
+  const data = await response.json();
+  return data.reply;
+}
+
+// Uses the saved answer for close matches and the server for the rest.
+// If the server can't help, falls back to the saved answers.
+export async function reply(text) {
+  const best = await bestMatch(text);
+  const saved = savedReply(best);
+  if (SERVER === "" || best.score >= SURE_SCORE) return saved;
+  try {
+    const written = await askServer(text);
+    if (written === null) {
+      return { ...saved, text: "I'm out of fancy answers for today, but here's what I know: " + saved.text };
+    }
+    return { text: written, match: null, item: null, numbers: best.numbers };
+  } catch (error) {
+    console.error(error);
+    return saved;
+  }
 }
