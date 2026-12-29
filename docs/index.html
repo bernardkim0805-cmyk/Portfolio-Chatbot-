@@ -5,10 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ask Bernard</title>
   <meta name="description" content="Ask Bernard Kim about school, work and projects.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body class="home">
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -20,7 +17,10 @@
 
   <header>
     <a href="./">Bernard Kim</a>
-    <a href="https://github.com/bernardkim0805-cmyk">GitHub</a>
+    <nav>
+      <button id="music-button" title="Sarasate, Zigeunerweisen, played by Jascha Heifetz">Play music</button>
+      <a href="https://github.com/bernardkim0805-cmyk">GitHub</a>
+    </nav>
   </header>
 
   <main id="messages" role="log" aria-label="Conversation"></main>
@@ -39,6 +39,7 @@
     <p id="status" role="status">Getting ready…</p>
   </footer>
 
-  <script type="module" src="chat.js"></script>
+  <audio id="music" src="zigeunerweisen.mp3" preload="none"></audio>
+  <script type="module" src="chat.js?v=7"></script>
 </body>
 </html>

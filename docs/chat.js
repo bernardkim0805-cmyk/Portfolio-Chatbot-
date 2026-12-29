@@ -1,5 +1,5 @@
 // Chat UI: renders messages and handles user input.
-import { prepare, reply } from "./brain.js";
+import { prepare, reply } from "./brain.js?v=4";
 import { createSky } from "./sky.js";
 
 const messages = document.querySelector("#messages");
@@ -9,6 +9,9 @@ const send = document.querySelector("#send");
 const status = document.querySelector("#status");
 const suggestions = document.querySelector("#suggestions");
 const sky = createSky(document.querySelector("#sky"));
+const music = document.querySelector("#music");
+const musicButton = document.querySelector("#music-button");
+music.volume = 0.3;
 
 // Appends a message bubble. `who` is "visitor" or "bot".
 function addMessage(who, text) {
@@ -109,7 +112,7 @@ async function start() {
 
 // The home screen: spells the name, then waits for Enter, a click or a tap.
 async function home() {
-  const font = '500 220px "Instrument Sans", system-ui, sans-serif';
+  const font = '500 220px "Times New Roman", Times, serif';
   if (!sky.works) document.body.classList.add("plain");
   await Promise.race([document.fonts.load(font), new Promise((done) => setTimeout(done, 1500))]).catch(() => {});
   sky.spell("Bernard Kim", font);
@@ -119,8 +122,18 @@ function enter() {
   if (!document.body.classList.contains("home")) return;
   document.body.classList.remove("home");
   sky.enter();
+  playMusic();
   if (matchMedia("(hover: hover)").matches) question.focus();
 }
+
+// Browsers only allow sound after a key press, click or tap.
+function playMusic() {
+  music.play().catch((error) => console.error(error));
+}
+
+musicButton.addEventListener("click", () => (music.paused ? playMusic() : music.pause()));
+music.addEventListener("play", () => (musicButton.textContent = "Pause music"));
+music.addEventListener("pause", () => (musicButton.textContent = "Play music"));
 
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Enter" || !document.body.classList.contains("home")) return;

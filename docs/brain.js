@@ -6,7 +6,8 @@ import { pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers
 const SERVER = location.hostname === "localhost" ? "http://localhost:8787" : "";
 const SERVER_TIMEOUT = 15000;
 // At this score or higher, the saved answer is used without asking the server.
-const SURE_SCORE = 0.75;
+// It's high because questions with two parts can score above 0.9 on just one part.
+const SURE_SCORE = 0.95;
 
 let extractor;
 let cutoff;
@@ -15,7 +16,7 @@ let known = [];
 
 // Loads the facts and the model, then embeds every known question.
 export async function prepare() {
-  const response = await fetch("facts.json");
+  const response = await fetch("facts.json", { cache: "no-cache" });
   const data = await response.json();
   cutoff = data.cutoff;
 

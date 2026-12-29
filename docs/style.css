@@ -18,7 +18,7 @@ body {
   overflow: hidden;
   background: var(--page);
   color: var(--text);
-  font: 1rem/1.6 "Instrument Sans", system-ui, sans-serif;
+  font: 1rem/1.6 "Times New Roman", Times, serif;
 }
 
 /* The animation sits behind everything and fades back once the chat starts. */
@@ -47,7 +47,9 @@ header a {
   color: var(--quiet);
   text-decoration: none;
 }
-header a:first-child, header a:hover { color: var(--text); }
+header > a, header a:hover, #music-button:hover { color: var(--text); }
+nav { display: flex; gap: 1.25rem; }
+#music-button { padding: 0; border: 0; background: none; color: var(--quiet); font-weight: 500; }
 
 /* The home screen. The name is drawn with dots in sky.js; the h1 is there for screen readers. */
 #home {

@@ -12,7 +12,8 @@
       "questions": [
         "What work experience do you have?",
         "What do you do for work?",
-        "What is your job?"
+        "What is your job?",
+        "What do you do at your internship?"
       ],
       "answer": "I'm a software engineering intern at MyPip, working on LLM API integrations for a platform that turns text prompts into playable games. I'm also a volunteer production engineer at PXC, a startup where I'm on call to fix issues in the live app."
     },
@@ -23,7 +24,7 @@
         "What are you working on?",
         "What have you made?"
       ],
-      "answer": "I built the backend for LinguaClip, a clip-on badge that translates speech live in your own cloned voice. I'm also working on Ancilla, which tests whether an autonomous AI researcher's results hold up."
+      "answer": "I built the backend for LinguaClip, a clip-on badge that translates speech live in your own cloned voice. I'm also working on Ancilla, which tests whether an autonomous AI researcher's results hold up. On the side, I'm building my own notetaking app by hand."
     },
     {
       "questions": [
@@ -44,7 +45,7 @@
         "What are your hobbies?",
         "What do you like to do in your spare time?"
       ],
-      "answer": "Mostly music. I play electric guitar and violin, plus a bit of piano and bass, and I'm really into jazz fusion and gospel."
+      "answer": "Outside of code I play violin and electric guitar. I'm into jazz fusion and gospel guitar, Guthrie Govan is my favourite player, and the Sibelius violin concerto is my favourite piece."
     },
     {
       "questions": [
@@ -93,6 +94,7 @@
     {
       "questions": [
         "Are you looking for a co-op?",
+        "Are you looking for an internship?",
         "Are you available for Summer 2027?",
         "Can I hire you?"
       ],
@@ -104,6 +106,83 @@
         "Are you interested in philosophy?"
       ],
       "answer": "Kant. I like that he separates the moral law, which everyone shares, from the will to actually follow it, which is where people differ."
+    },
+    {
+      "questions": [
+        "Why did you choose computer science?",
+        "Did you always want to study CS?",
+        "Why didn't you go to law school?"
+      ],
+      "answer": "I was set on law school, and philosophy was a close second. I chose computer science because I love math, but I still think like a philosophy student, especially about how reasoning and meaning work."
+    },
+    {
+      "questions": [
+        "How did you do in high school?",
+        "What was your class rank in high school?"
+      ],
+      "answer": "I graduated high school with the highest grades in my class and won the Calculus and Data Management award."
+    },
+    {
+      "questions": [
+        "How did you get into the advanced CS stream?",
+        "Are you good at teaching yourself new things?",
+        "Are you taking CS 145 and CS 146?"
+      ],
+      "answer": "I taught myself Python and Racket the summer before university, which got me into Waterloo's advanced first-year CS stream, CS 145 and CS 146."
+    },
+    {
+      "questions": [
+        "What are you pedantic about?",
+        "What got you into parsing?",
+        "Why do you like lambda calculus?"
+      ],
+      "answer": "I'm pedantic about semantics. That's what drew me to parsing and to lambda calculus, and why I check results instead of trusting them."
+    },
+    {
+      "questions": [
+        "What did you do at Qiskit Fall Fest?",
+        "Have you done any quantum computing?",
+        "How do you handle things you've never done before?"
+      ],
+      "answer": "I'd never written quantum code before Qiskit Fall Fest. I took the hardest technical role anyway and ended up writing our team's paper."
+    },
+    {
+      "questions": [
+        "Can you tell me about your notetaking app?",
+        "How does your notetaking app work?",
+        "Do you vibecode?"
+      ],
+      "answer": "I'm building my own notetaking app by hand, with runnable code blocks, LaTeX math and semantic search I wrote from scratch, because I'd rather understand it than just vibecode it."
+    },
+    {
+      "questions": [
+        "Why should we hire you?",
+        "What makes you stand out?",
+        "Are you a fast learner?"
+      ],
+      "answer": "I learn fast, and when I care about something I go all in. I learned to code before I started CS at Waterloo, and I spent my first term going to hackathons and building my own projects."
+    },
+    {
+      "questions": [
+        "Are you a hard worker?",
+        "How dedicated are you?",
+        "What's the hardest you've worked on something?"
+      ],
+      "answer": "Electric guitar. I practised 8 hours a day, and ended up being asked to play at 6 different events and for 4 different churches, sometimes by people I'd never met."
+    },
+    {
+      "questions": [
+        "What's your biggest weakness?",
+        "What are you bad at?"
+      ],
+      "answer": "Prioritizing. When I'm interested in something I'll spend the whole day on it and forget basic tasks. In my first term I put so much into hackathons and my own projects that my grades dipped."
+    },
+    {
+      "questions": [
+        "What matters most to you?",
+        "What would you never give up for a job?"
+      ],
+      "answer": "My personal life, my religion and my relationships. I'd never sacrifice those for a job."
     }
   ],
   "exam": [
